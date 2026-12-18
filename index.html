@@ -1,4 +1,4 @@
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -115,11 +115,13 @@
             cursor: pointer;
             font-weight: bold;
             transition: all 0.2s;
+            margin: 8px;
         }
 
         .btn-green { background: #28a745; color: white; }
         .btn-yellow { background: #ffc107; color: black; }
         .btn-pink { background: #ff477e; color: white; }
+        .btn-blue { background: #0099ff; color: white; }
 
         button:hover { transform: scale(1.05); }
 
@@ -160,98 +162,98 @@
                 <div class="emoji">🗳️</div>
                 <h4>Yes / No Poll</h4>
             </div>
-            <div class="game-card pro">
+            <div class="game-card pro" onclick="showGame('mystery')">
                 <div class="emoji">🔍</div>
                 <h4>Mystery Escape</h4>
                 <div class="pro-badge">PRO</div>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('guess')">
                 <div class="emoji">🧠</div>
                 <h4>Number Guess</h4>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('rps')">
                 <div class="emoji">✊</div>
                 <h4>Rock Paper Scissors</h4>
             </div>
-            <div class="game-card pro">
+            <div class="game-card pro" onclick="showGame('horror')">
                 <div class="emoji">👻</div>
                 <h4>Horror Escape</h4>
                 <div class="pro-badge">PRO</div>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('coin')">
                 <div class="emoji">🪙</div>
                 <h4>Coin Flip</h4>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('puzzle')">
                 <div class="emoji">🧩</div>
                 <h4>Puzzle</h4>
             </div>
-            <div class="game-card pro">
+            <div class="game-card pro" onclick="showGame('space')">
                 <div class="emoji">🚀</div>
                 <h4>Space Mission</h4>
                 <div class="pro-badge">PRO</div>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('snake')">
                 <div class="emoji">🐍</div>
                 <h4>Snake</h4>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('race')">
                 <div class="emoji">🏎‍🟀</div>
                 <h4>Car Race</h4>
             </div>
-            <div class="game-card pro">
+            <div class="game-card pro" onclick="showGame('zombie')">
                 <div class="emoji">🧟</div>
                 <h4>Zombie Run</h4>
                 <div class="pro-badge">PRO</div>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('aim')">
                 <div class="emoji">🎯</div>
                 <h4>Aim Shoot</h4>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('treasure')">
                 <div class="emoji">💎</div>
                 <h4>Treasure Hunt</h4>
             </div>
-            <div class="game-card pro">
+            <div class="game-card pro" onclick="showGame('castle')">
                 <div class="emoji">🏰</div>
                 <h4>Castle Escape</h4>
                 <div class="pro-badge">PRO</div>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('dice')">
                 <div class="emoji">🎲</div>
                 <h4>Dice Roll</h4>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('music')">
                 <div class="emoji">🎵</div>
                 <h4>Music Quiz</h4>
             </div>
-            <div class="game-card pro">
+            <div class="game-card pro" onclick="showGame('superhero')">
                 <div class="emoji">🦹</div>
                 <h4>Superhero</h4>
                 <div class="pro-badge">PRO</div>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('surf')">
                 <div class="emoji">🌊</div>
                 <h4>Surf</h4>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('fire')">
                 <div class="emoji">🔥</div>
                 <h4>Fire Jump</h4>
             </div>
-            <div class="game-card pro">
+            <div class="game-card pro" onclick="showGame('dark')">
                 <div class="emoji">💀</div>
                 <h4>Dark Mystery</h4>
                 <div class="pro-badge">PRO</div>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('fruit')">
                 <div class="emoji">🍎</div>
                 <h4>Fruit Catch</h4>
             </div>
-            <div class="game-card">
+            <div class="game-card" onclick="showGame('football')">
                 <div class="emoji">⚽</div>
                 <h4>Football</h4>
             </div>
-            <div class="game-card pro">
+            <div class="game-card pro" onclick="showGame('alien')">
                 <div class="emoji">👽</div>
                 <h4>Alien Attack</h4>
                 <div class="pro-badge">PRO</div>
@@ -272,4 +274,92 @@
         let votesYes = 0;
         let votesNo = 0;
         let board = ['','','','','','','','',''];
-        let turn = 
+        let turn = 'X';
+
+        function showGame(gameName) {
+            const area = document.getElementById('playArea');
+
+            if(gameName === 'tic') {
+                board = ['','','','','','','','',''];
+                turn = 'X';
+                area.innerHTML = <h2>✖️⭕ Tic Tac Toe</h2><br><div id="ticBoard"></div><br><button class="btn-pink" onclick="showGame('tic')">Restart</button>;
+                drawTic();
+            }
+
+            else if(gameName === 'clicker') {
+                area.innerHTML = <h2>🍪 Cookie Clicker</h2><br><h3>Cookies: ${clickCount}</h3><br><button class="btn-pink" onclick="clickCount++;showGame('clicker')">🍪 CLICK ME!</button>;
+            }
+
+            else if(gameName === 'poll') {
+                area.innerHTML = <h2>🗳️ Yes / No Poll</h2><br><p>Are you having fun?</p><br><button class="btn-green" onclick="votesYes++;showGame('poll')">YES!</button><button class="btn-pink" onclick="votesNo++;showGame('poll')">NO</button><br><br><h4>Yes: ${votesYes} | No: ${votesNo}</h4>;
+            }
+
+            else if(gameName === 'mystery') {
+                area.innerHTML = <h2>🔍 Mystery Escape</h2><br><p>You wake up in a locked room. There are 3 doors. Which one do you pick?</p><br><button class="btn-blue" onclick="alert('You escaped! 🎉')">Door 1</button><button class="btn-pink" onclick="alert('You hit a dead end! Try again!')">Door 2</button><button class="btn-green" onclick="alert('You found the secret key!')">Door 3</button>;
+            }
+
+            else if(gameName === 'guess') {
+                const secret = Math.floor(Math.random() * 10) + 1;
+                let user = prompt("Guess a number between 1 and 10!");
+                if(user == secret) alert("🎉 YOU WON!");
+                else alert(❌ The number was ${secret}!);
+                showGame('guess');
+            }
+
+            else if(gameName === 'rps') {
+                const choices = ["Rock","Paper","Scissors"];
+                const cpu = choices[Math.floor(Math.random()*3)];
+                const user = prompt("Type: Rock, Paper or Scissors!");
+                if(user.toLowerCase() === cpu.toLowerCase()) alert(It's a tie! CPU picked ${cpu}!);
+                else if((user.toLowerCase()==="rock" && cpu==="Scissors") || (user.toLowerCase()==="paper" && cpu==="Rock") || (user.toLowerCase()==="scissors" && cpu==="Paper")) alert(🎉 YOU WIN! CPU picked ${cpu}!);
+                else alert(❌ YOU LOSE! CPU picked ${cpu}!);
+                showGame('rps');
+            }
+
+            else if(gameName === 'horror') {
+                area.innerHTML = <h2>👻 Horror Escape</h2><br><p>You hear footsteps behind you... Run, Hide, or Fight?</p><br><button class="btn-pink" onclick="alert('You ran and escaped! 🏃')">RUN</button><button class="btn-blue" onclick="alert('You hid and they walked past! 🤫')">HIDE</button><button class="btn-green" onclick="alert('You fought and won! 💪')">FIGHT</button>;
+            }
+
+            else if(gameName === 'coin') {
+                const flip = Math.random() < 0.5 ? "HEADS" : "TAILS";
+                alert(🪙 The coin landed on ${flip}!);
+                showGame('coin');
+            }
+
+            else if(gameName === 'puzzle') {
+                alert("🧩 Puzzle: What has keys but can't open locks? Answer: A Piano!");
+                showGame('puzzle');
+            }
+
+            else if(gameName === 'space') {
+                area.innerHTML = <h2>🚀 Space Mission</h2><br><p>You are an astronaut. Asteroid incoming! Dodge, Shield, or Shoot?</p><br><button class="btn-blue" onclick="alert('You dodged it!')">DODGE</button><button class="btn-green" onclick="alert('Your shield saved you!')">SHIELD</button><button class="btn-pink" onclick="alert('You destroyed the asteroid!')">SHOOT</button>;
+            }
+
+            else if(gameName === 'snake') {
+                alert("🐍 Snake: Eat the food, don't hit the wall!");
+                showGame('snake');
+            }
+
+            else if(gameName === 'race') {
+                alert("🏎‍🟀 CAR RACE: You won the race! 🏁");
+                showGame('race');
+            }
+
+            else if(gameName === 'zombie') {
+                area.innerHTML = <h2>🧟 Zombie Run</h2><br><p>Zombies are chasing you! Sprint, Hide, or Climb?</p><br><button class="btn-pink" onclick="alert('You sprinted away!')">SPRINT</button><button class="btn-blue" onclick="alert('You hid quietly!')">HIDE</button><button class="btn-green" onclick="alert('You climbed to safety!')">CLIMB</button>;
+            }
+
+            else if(gameName === 'aim') {
+                alert("🎯 AIM SHOOT: Bulls eye! 🎯");
+                showGame('aim');
+            }
+
+            else if(gameName === 'treasure') {
+                area.innerHTML = <h2>💎 Treasure Hunt</h2><br><p>Which map do you follow? Red, Blue, or Green?</p><br><button class="btn-pink" onclick="alert('You found gold!')">RED</button><button class="btn-blue" onclick="alert('Nothing here!')">BLUE</button><button class="btn-green" onclick="alert('You found diamonds!')">GREEN</button>;
+            }
+
+            else if(gameName === 'castle') {
+                area.innerHTML = <h2>🏰 Castle Escape</h2><br><p>You are trapped in a castle! Use the torch, rope, or sword?</p><br><button class="btn-pink" onclick="alert('Torch revealed a secret door!')">TORCH</button><button class="btn-blue" onclick="alert('Rope helped you climb out!')">ROPE</button><button class="btn-green" onclick="alert('Sword broke the lock!')">SWORD</button>;
+            }
+
+            e
