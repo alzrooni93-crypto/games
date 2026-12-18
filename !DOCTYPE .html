@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mini Arcade</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #222; color: #fff; margin: 0; padding: 20px; display: flex; flex-direction: column; align-items: center; }
+        .ad-banner { width: 100%; max-width: 1000px; height: 90px; background: #444; display: flex; align-items: center; justify-content: center; border-radius: 5px; margin-bottom: 20px; color: #aaa; border: 1px dashed #666; }
+        .container { display: flex; width: 100%; max-width: 1000px; gap: 20px; }
+        .games-section { flex: 3; background: #333; padding: 20px; border-radius: 10px; }
+        .sidebar { flex: 1; background: #444; padding: 20px; border-radius: 10px; text-align: center; }
+        .game-card { background: #555; padding: 15px; margin-bottom: 10px; border-radius: 5px; cursor: pointer; }
+        .game-card:hover { background: #666; }
+        button { padding: 10px 20px; margin: 5px; font-size: 16px; cursor: pointer; border: none; border-radius: 5px; }
+        .vote-btn { background: #28a745; color: white; }
+        .pro-btn { background: #ffc107; color: black; font-weight: bold; width: 100%; margin-top: 15px; }
+    </style>
+</head>
+<body>
+
+    <!-- Ad Banner Placeholder -->
+    <div class="ad-banner">
+        <span>[ Your Safe Ad Banner Here - e.g., Google AdSense ]</span>
+    </div>
+
+    <h1>Welcome to My Arcade!</h1>
+    
+    <div class="container">
+        <!-- Games Section -->
+        <div class="games-section">
+            <h2>Featured Games</h2>
+            <div class="game-card">?? Guess the Number Game</div>
+            <div class="game-card">? Rock, Paper, Scissors</div>
+            <div class="game-card">?? Coin Flip Challenge</div>
+        </div>
+
+        <!-- Sidebar with Yes/No & Pro -->
+        <div class="sidebar">
+            <h3>Quick Poll</h3>
+            <p>Are you having fun?</p>
+            <button class="vote-btn" onclick="vote('Yes')">Yes!</button>
+            <button class="vote-btn" onclick="vote('No')">No</button>
+            <p id="vote-result"></p>
+            
+            <hr style="border-color: #555; margin: 20px 0;">
+            
+            <h3>Go Pro!</h3>
+            <p style="font-size: 14px; color: #ccc;">Unlock ad-free gaming and exclusive games!</p>
+            <button class="pro-btn" onclick="goPro()">Upgrade to Pro ($3/mo)</button>
+        </div>
+    </div>
+
+    <script>
+        function vote(answer) {
+            document.getElementById('vote-result').innerText = "You voted: " + answer + "! Thanks!";
+        }
+
+        function goPro() {
+            alert("Awesome! Later we can connect this to Stripe or PayPal to handle secure payments.");
+        }
+    </script>
+
+</body>
+</html>
